@@ -155,8 +155,13 @@
 
     </main>
 
-    let balance = window.NexoraWallet.getBalance();
-let spinning = false;
+    <!-- Carrega a carteira compartilhada -->
+    <script src="js/main.js"></script>
+
+    <!-- Sistema do Tiger Gold -->
+    <script>
+        let balance = window.NexoraWallet.getBalance();
+        let spinning = false;
 
         const symbols = ["🐯", "💎", "👑", "🔔", "7️⃣"];
 
@@ -191,18 +196,25 @@ let spinning = false;
                 document.getElementById("reel2").textContent = result[1];
                 document.getElementById("reel3").textContent = result[2];
 
-                if (result[0] === result[1] && result[1] === result[2]) {
+                if (
+                    result[0] === result[1] &&
+                    result[1] === result[2]
+                ) {
                     balance += 1000;
+
                     document.getElementById("message").textContent =
                         "TRÊS IGUAIS! Você ganhou 1.000 créditos!";
+
                 } else if (
                     result[0] === result[1] ||
                     result[1] === result[2] ||
                     result[0] === result[2]
                 ) {
                     balance += 200;
+
                     document.getElementById("message").textContent =
                         "Boa! Você ganhou 200 créditos!";
+
                 } else {
                     document.getElementById("message").textContent =
                         "Não foi dessa vez. Tente novamente!";
@@ -217,12 +229,14 @@ let spinning = false;
         }
 
         function updateBalance() {
-    window.NexoraWallet.setBalance(balance);
+            window.NexoraWallet.setBalance(balance);
 
-    document.getElementById("balance").textContent =
-        balance.toLocaleString("pt-BR") + " créditos";
-}
+            document.getElementById("balance").textContent =
+                balance.toLocaleString("pt-BR") + " créditos";
         }
+
+        // Mostra o saldo salvo ao abrir o jogo
+        updateBalance();
     </script>
 
 </body>
