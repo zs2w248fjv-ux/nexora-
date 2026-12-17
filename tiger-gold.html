@@ -153,91 +153,83 @@
             Jogo demonstrativo. Créditos fictícios, sem valor monetário.
         </p>
 
-    </main>
+    
+</main>
 
-    <!-- Carrega a carteira compartilhada -->
-    <script src="js/main.js"></script>
+<p style="color:#aaa; font-size:12px; margin-top:25px; text-align:center;">
+    Jogo demonstrativo. Créditos fictícios, sem valor monetário.
+</p>
 
-    <!-- Sistema do Tiger Gold -->
-    <script>
-        let balance = window.NexoraWallet.getBalance();
-        let spinning = false;
+<script src="js/main.js"></script>
 
-        const symbols = ["🐯", "💎", "👑", "🔔", "7️⃣"];
+<script>
+    let balance = window.NexoraWallet.getBalance();
+    let spinning = false;
 
-        function spin() {
-            if (spinning) return;
+    const symbols = ["🐯", "💎", "👑", "🔔", "7️⃣"];
 
-            if (balance < 100) {
+    function spin() {
+        if (spinning) return;
+
+        if (balance < 100) {
+            document.getElementById("message").textContent = "Créditos insuficientes!";
+            return;
+        }
+
+        spinning = true;
+        balance -= 100;
+        updateBalance();
+
+        const button = document.getElementById("spinButton");
+        button.disabled = true;
+
+        document.getElementById("message").textContent = "Girando...";
+
+        setTimeout(() => {
+            const result = [
+                symbols[Math.floor(Math.random() * symbols.length)],
+                symbols[Math.floor(Math.random() * symbols.length)],
+                symbols[Math.floor(Math.random() * symbols.length)]
+            ];
+
+            document.getElementById("reel1").textContent = result[0];
+            document.getElementById("reel2").textContent = result[1];
+            document.getElementById("reel3").textContent = result[2];
+
+            if (result[0] === result[1] && result[1] === result[2]) {
+                balance += 1000;
                 document.getElementById("message").textContent =
-                    "Créditos insuficientes!";
-                return;
+                    "TRÊS IGUAIS! Você ganhou 1.000 créditos!";
+            } else if (
+                result[0] === result[1] ||
+                result[1] === result[2] ||
+                result[0] === result[2]
+            ) {
+                balance += 200;
+                document.getElementById("message").textContent =
+                    "Boa! Você ganhou 200 créditos!";
+            } else {
+                document.getElementById("message").textContent =
+                    "Não foi dessa vez. Tente novamente!";
             }
 
-            spinning = true;
-            balance -= 100;
-
             updateBalance();
+            spinning = false;
+            button.disabled = false;
+        }, 1000);
+    }
 
-            const button = document.getElementById("spinButton");
-            button.disabled = true;
+    function updateBalance() {
+        window.NexoraWallet.setBalance(balance);
 
-            document.getElementById("message").textContent =
-                "Girando...";
+        document.getElementById("balance").textContent =
+            balance.toLocaleString("pt-BR") + " créditos";
+    }
 
-            setTimeout(() => {
-                const result = [
-                    symbols[Math.floor(Math.random() * symbols.length)],
-                    symbols[Math.floor(Math.random() * symbols.length)],
-                    symbols[Math.floor(Math.random() * symbols.length)]
-                ];
-
-                document.getElementById("reel1").textContent = result[0];
-                document.getElementById("reel2").textContent = result[1];
-                document.getElementById("reel3").textContent = result[2];
-
-                if (
-                    result[0] === result[1] &&
-                    result[1] === result[2]
-                ) {
-                    balance += 1000;
-
-                    document.getElementById("message").textContent =
-                        "TRÊS IGUAIS! Você ganhou 1.000 créditos!";
-
-                } else if (
-                    result[0] === result[1] ||
-                    result[1] === result[2] ||
-                    result[0] === result[2]
-                ) {
-                    balance += 200;
-
-                    document.getElementById("message").textContent =
-                        "Boa! Você ganhou 200 créditos!";
-
-                } else {
-                    document.getElementById("message").textContent =
-                        "Não foi dessa vez. Tente novamente!";
-                }
-
-                updateBalance();
-
-                spinning = false;
-                button.disabled = false;
-
-            }, 1000);
-        }
-
-        function updateBalance() {
-            window.NexoraWallet.setBalance(balance);
-
-            document.getElementById("balance").textContent =
-                balance.toLocaleString("pt-BR") + " créditos";
-        }
-
-        // Mostra o saldo salvo ao abrir o jogo
-        updateBalance();
-    </script>
+    updateBalance();
+</script>
 
 </body>
+</html>
+
 </html>
