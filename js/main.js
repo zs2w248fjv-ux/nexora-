@@ -3,78 +3,46 @@
 // NEXORA - CARTEIRA COMPARTILHADA
 // ===================================
 
-const NEXORA_STORAGE_KEY = "nexora_balance";
+(function () {
 
-window.NexoraWallet = {
+    const STORAGE_KEY = "nexora_balance";
 
-    getBalance: function() {
-        let balance = localStorage.getItem(NEXORA_STORAGE_KEY);
+    function atualizarSaldo() {
+        const saldo = Number(
+            localStorage.getItem(STORAGE_KEY) || 10000
+        );
 
-        if (balance === null) {
-            balance = 10000;
-            localStorage.setItem(NEXORA_STORAGE_KEY, balance);
-        }
+        const elemento = document.querySelector(".wallet .balance");
 
-        return Number(balance);
-    },
-
-    setBalance: function(value) {
-        localStorage.setItem(NEXORA_STORAGE_KEY, value);
-        this.updateDisplay();
-    },
-
-    updateDisplay: function() {
-        const balanceElement = document.querySelector(".wallet .balance");
-
-        if (balanceElement) {
-            balanceElement.textContent =
-                this.getBalance().toLocaleString("pt-BR") + " créditos";
+        if (elemento) {
+            elemento.textContent =
+                saldo.toLocaleString("pt-BR") + " créditos";
         }
     }
-};
 
-document.addEventListener("DOMContentLoaded", function() {
-    window.NexoraWallet.updateDisplay();
+    window.NexoraWallet = {
+        getBalance: function () {
+            return Number(
+                localStorage.getItem(STORAGE_KEY) || 10000
+            );
+        },
 
-    console.log("NEXORA: carteira compartilhada carregada!");
-});
+        setBalance: function (valor) {
+            localStorage.setItem(STORAGE_KEY, String(valor));
+            atualizarSaldo();
+        },
 
-// ===================================
-// NEXORA - CARTEIRA COMPARTILHADA
-// ===================================
+        updateDisplay: atualizarSaldo
+    };
 
-const NEXORA_STORAGE_KEY = "nexora_balance";
+    document.addEventListener("DOMContentLoaded", atualizarSaldo);
 
-window.NexoraWallet = {
+    window.addEventListener("pageshow", atualizarSaldo);
 
-    getBalance: function() {
-        let balance = localStorage.getItem(NEXORA_STORAGE_KEY);
+    window.addEventListener("storage", atualizarSaldo);
 
-        if (balance === null) {
-            balance = 10000;
-            localStorage.setItem(NEXORA_STORAGE_KEY, balance);
-        }
+    atualizarSaldo();
 
-        return Number(balance);
-    },
+    console.log("NEXORA: carteira carregada!");
 
-    setBalance: function(value) {
-        localStorage.setItem(NEXORA_STORAGE_KEY, value);
-        this.updateDisplay();
-    },
-
-    updateDisplay: function() {
-        const balanceElement = document.querySelector(".wallet .balance");
-
-        if (balanceElement) {
-            balanceElement.textContent =
-                this.getBalance().toLocaleString("pt-BR") + " créditos";
-        }
-    }
-};
-
-document.addEventListener("DOMContentLoaded", function() {
-    window.NexoraWallet.updateDisplay();
-
-    console.log("NEXORA: carteira compartilhada carregada!");
-});
+})();
