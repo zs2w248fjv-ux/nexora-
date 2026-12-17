@@ -2,205 +2,86 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA Casino</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA Casino</title>
 
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #0c0915;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #171024;
-  border-bottom: 1px solid #9333ea;
-  padding: 12px 20px;
-}
-
-.topbar {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.logo {
-  width: 130px;
-  height: 65px;
-  object-fit: contain;
-}
-
-nav {
-  display: flex;
-  gap: 20px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover { color: #c084fc; }
-
-.account {
-  background: #30164a;
-  border: 1px solid #9333ea;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 13px;
-}
-
-main {
-  max-width: 1100px;
-  padding: 20px;
-  margin: auto;
-}
-
-.banner {
-  background: linear-gradient(135deg,#581c87,#171024);
-  padding: 35px 20px;
-  border-radius: 16px;
-  text-align: center;
-  border: 1px solid #9333ea;
-}
-
-.banner h2 { color: #e9d5ff; }
-
-.wallet {
-  margin: 20px 0;
-  background: #201630;
-  border: 1px solid #9333ea;
-  padding: 20px;
-  border-radius: 14px;
-}
-
-.wallet small { color: #aaa; }
-
-.balance {
-  font-size: 28px;
-  font-weight: bold;
-  color: #d8b4fe;
-  margin-top: 8px;
-}
-
-.games {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 14px;
-}
-
-.game {
-  background: #201630;
-  border: 1px solid #6735a0;
-  padding: 25px 10px;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.symbol { font-size: 45px; }
-
-.game h3 { color: #d8b4fe; }
-
-.game small { color: #aaa; }
-
-footer {
-  padding: 25px;
-  text-align: center;
-  color: #aaa;
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  .topbar { justify-content: center; }
-  nav { order: 3; width: 100%; justify-content: center; }
-  .account { order: 2; }
-  .games { grid-template-columns: 1fr 1fr; }
-}
-</style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
 <header>
-  <div class="topbar">
+    <div class="topbar">
 
-    <img class="logo"
-      src="88AD518C-EE08-421E-AA8B-5FB0E3CF378C.png"
-      alt="NEXORA">
+        <img class="logo" src="assets/logo.png" alt="NEXORA">
 
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#carteira">Carteira</a>
-      <a href="#jogos">Jogos</a>
-    </nav>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#carteira">Carteira</a>
+            <a href="#jogos">Jogos</a>
+        </nav>
 
-    <div class="account">
-      <strong>Visitante</strong><br>
-      Conta demonstrativa
+        <div class="account">
+            <strong>Visitante</strong><br>
+            Conta demonstrativa
+        </div>
+
     </div>
-
-  </div>
 </header>
 
 <main id="inicio">
 
-  <section class="banner">
-    <h2>Bem-vindo à NEXORA</h2>
-    <p>Entre no universo dos jogos de cassino.</p>
-    <small>Plataforma demonstrativa.</small>
-  </section>
+    <section class="banner">
+        <h2>Bem-vindo à NEXORA</h2>
+        <p>Entre no universo dos jogos de cassino.</p>
+        <small>Plataforma demonstrativa.</small>
+    </section>
 
-  <section class="wallet" id="carteira">
-    <small>SALDO VIRTUAL DE DEMONSTRAÇÃO</small>
-    <div class="balance">10.000 créditos</div>
-    <small>Créditos fictícios, sem valor monetário.</small>
-  </section>
+    <section class="wallet" id="carteira">
+        <small>SALDO VIRTUAL DE DEMONSTRAÇÃO</small>
+        <div class="balance">10.000 créditos</div>
+        <small>Créditos fictícios, sem valor monetário.</small>
+    </section>
 
-  <h2 id="jogos">Catálogo de jogos</h2>
+    <h2 id="jogos">Catálogo de jogos</h2>
 
-  <div class="games">
+    <div class="games">
 
-    <div class="game">
-      <div class="symbol">🐯</div>
-      <h3>Tiger Gold</h3>
-      <small>Em desenvolvimento</small>
+        <div class="game">
+            <div class="symbol">🐯</div>
+            <h3>Tiger Gold</h3>
+            <small>Em desenvolvimento</small>
+        </div>
+
+        <div class="game">
+            <div class="symbol">🐉</div>
+            <h3>Royal Dragon</h3>
+            <small>Em desenvolvimento</small>
+        </div>
+
+        <div class="game">
+            <div class="symbol">💎</div>
+            <h3>Diamond</h3>
+            <small>Em desenvolvimento</small>
+        </div>
+
+        <div class="game">
+            <div class="symbol">👑</div>
+            <h3>Royal Crown</h3>
+            <small>Em desenvolvimento</small>
+        </div>
+
     </div>
-
-    <div class="game">
-      <div class="symbol">🐉</div>
-      <h3>Royal Dragon</h3>
-      <small>Em desenvolvimento</small>
-    </div>
-
-    <div class="game">
-      <div class="symbol">💎</div>
-      <h3>Diamond</h3>
-      <small>Em desenvolvimento</small>
-    </div>
-
-    <div class="game">
-      <div class="symbol">👑</div>
-      <h3>Royal Crown</h3>
-      <small>Em desenvolvimento</small>
-    </div>
-
-  </div>
 
 </main>
 
 <footer>
-  NEXORA © 2026<br>
-  Cassino demonstrativo. Sem apostas em dinheiro real.
+    NEXORA © 2026<br>
+    Cassino demonstrativo. Sem apostas em dinheiro real.
 </footer>
+
+<script src="js/main.js"></script>
 
 </body>
 </html>
