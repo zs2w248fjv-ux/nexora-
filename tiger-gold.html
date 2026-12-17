@@ -155,9 +155,8 @@
 
     </main>
 
-    <script>
-        let balance = 10000;
-        let spinning = false;
+    let balance = window.NexoraWallet.getBalance();
+let spinning = false;
 
         const symbols = ["🐯", "💎", "👑", "🔔", "7️⃣"];
 
@@ -218,8 +217,11 @@
         }
 
         function updateBalance() {
-            document.getElementById("balance").textContent =
-                balance.toLocaleString("pt-BR") + " créditos";
+    window.NexoraWallet.setBalance(balance);
+
+    document.getElementById("balance").textContent =
+        balance.toLocaleString("pt-BR") + " créditos";
+}
         }
     </script>
 
