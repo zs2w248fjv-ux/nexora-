@@ -4,74 +4,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexora</title>
+
+<title>NEXORA | Casino</title>
+
 <style>
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: #0c0915;
   color: white;
   font-family: Arial, sans-serif;
 }
+
+/* IMAGEM PRINCIPAL */
 header {
-  padding: 22px;
-  background: #171024;
+  padding: 15px;
+  background: #0c0915;
   text-align: center;
   border-bottom: 2px solid #9333ea;
 }
-h1 {
-  color: #b78aff;
-  letter-spacing: 5px;
+
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  max-height: 360px;
+  object-fit: contain;
+  margin: auto;
 }
+
+/* CONTEÚDO */
 main {
   padding: 20px;
+  max-width: 1100px;
+  margin: auto;
 }
+
+/* BANNER */
 .banner {
   background: linear-gradient(135deg,#581c87,#171024);
   padding: 30px 20px;
   border-radius: 16px;
   text-align: center;
+  border: 1px solid #9333ea;
+  box-shadow: 0 0 20px #9333ea33;
 }
+
+.banner h2 {
+  color: #d8b4fe;
+}
+
+/* CATÁLOGO */
 .games {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
 .game {
   background: #201630;
   border: 1px solid #9333ea;
   padding: 25px 10px;
   border-radius: 12px;
   text-align: center;
+  transition: 0.3s;
 }
+
+.game:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px #9333ea66;
+}
+
 .symbol {
   font-size: 45px;
 }
+
+.game h3 {
+  color: #d8b4fe;
+}
+
+.game small {
+  color: #aaa;
+}
+
+/* RODAPÉ */
 footer {
   padding: 25px;
   text-align: center;
   color: #aaa;
   font-size: 12px;
+  border-top: 1px solid #30213e;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  header {
+    padding: 10px;
+  }
+
+  .logo {
+    max-height: 240px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  .banner {
+    padding: 25px 15px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>NEXORA</h1>
+  <img
+    class="logo"
+    src="88AD518C-EE08-421E-AA8B-5FB0E3CF378C.png"
+    alt="NEXORA Casino"
+  >
 </header>
 
 <main>
+
   <section class="banner">
-    <h2>Bem-vindo à Nexora</h2>
-    <p>Explore nossa plataforma demonstrativa de jogos.</p>
+    <h2>Bem-vindo à NEXORA</h2>
+    <p>
+      Explore nossa plataforma demonstrativa
+      de jogos de cassino.
+    </p>
   </section>
 
   <h2>Catálogo de jogos</h2>
 
   <div class="games">
+
     <div class="game">
       <div class="symbol">🐯</div>
       <h3>Tiger Gold</h3>
@@ -95,7 +167,9 @@ footer {
       <h3>Royal Crown</h3>
       <small>Em desenvolvimento</small>
     </div>
+
   </div>
+
 </main>
 
 <footer>
