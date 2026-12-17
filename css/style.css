@@ -1,1 +1,147 @@
-a
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0c0915;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #171024;
+  border-bottom: 1px solid #9333ea;
+  padding: 12px 20px;
+}
+
+.topbar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  width: 130px;
+  height: 65px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #c084fc;
+}
+
+.account {
+  background: #30164a;
+  border: 1px solid #9333ea;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+main {
+  max-width: 1100px;
+  padding: 20px;
+  margin: auto;
+}
+
+.banner {
+  background: linear-gradient(135deg,#581c87,#171024);
+  padding: 35px 20px;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid #9333ea;
+}
+
+.banner h2 {
+  color: #e9d5ff;
+}
+
+.wallet {
+  margin: 20px 0;
+  background: #201630;
+  border: 1px solid #9333ea;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.wallet small {
+  color: #aaa;
+}
+
+.balance {
+  font-size: 28px;
+  font-weight: bold;
+  color: #d8b4fe;
+  margin-top: 8px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+
+.game {
+  background: #201630;
+  border: 1px solid #6735a0;
+  padding: 25px 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.symbol {
+  font-size: 45px;
+}
+
+.game h3 {
+  color: #d8b4fe;
+}
+
+.game small {
+  color: #aaa;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .topbar {
+    justify-content: center;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .account {
+    order: 2;
+  }
+
+  .games {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
