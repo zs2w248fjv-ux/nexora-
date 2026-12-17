@@ -6,31 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tiger Gold | NEXORA</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
             background: #0c0915;
             color: white;
             font-family: Arial, sans-serif;
-            margin: 0;
         }
 
-        .game-header {
-            padding: 15px 20px;
+        header {
             background: #171024;
             border-bottom: 1px solid #9333ea;
+            padding: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .game-header a {
+        header a {
             color: #d8b4fe;
             text-decoration: none;
         }
 
-        .game-container {
+        .container {
             max-width: 650px;
             margin: 40px auto;
             padding: 20px;
@@ -45,17 +47,16 @@
             box-shadow: 0 0 25px #9333ea55;
         }
 
-        .game-title {
+        h1 {
             color: #facc15;
             font-size: 32px;
-            margin-top: 0;
         }
 
         .reels {
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin: 25px 0;
+            margin: 30px 0;
         }
 
         .reel {
@@ -70,13 +71,26 @@
             font-size: 48px;
         }
 
+        .game-info {
+            background: #201630;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .balance {
+            color: #facc15;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
         .spin-button {
             background: linear-gradient(135deg, #facc15, #b7791f);
             color: #201000;
             border: none;
             border-radius: 10px;
-            padding: 15px 45px;
-            font-size: 18px;
+            padding: 16px 50px;
+            font-size: 20px;
             font-weight: bold;
             cursor: pointer;
         }
@@ -86,26 +100,19 @@
             cursor: not-allowed;
         }
 
-        .game-info {
-            margin: 20px 0;
-            background: #201630;
-            padding: 15px;
-            border-radius: 12px;
-        }
-
-        .balance {
-            color: #facc15;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
         #message {
-            min-height: 24px;
+            min-height: 25px;
             color: #d8b4fe;
-            margin-top: 20px;
+            margin-top: 22px;
         }
 
-        @media (max-width: 450px) {
+        .notice {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 450px) {
             .reel {
                 width: 80px;
                 height: 80px;
@@ -117,75 +124,103 @@
 
 <body>
 
-    <header class="game-header">
-        <a href="index.html">← Voltar à NEXORA</a>
-        <strong>TIGER GOLD</strong>
-    </header>
+<header>
+    <a href="index.html">← Voltar à NEXORA</a>
+    <strong>TIGER GOLD</strong>
+</header>
 
-    <main class="game-container">
+<main class="container">
 
-        <div class="machine">
+    <section class="machine">
 
-            <h1 class="game-title">🐯 TIGER GOLD</h1>
-            <p>Desafie a sorte na máquina demonstrativa!</p>
+        <h1>🐯 TIGER GOLD</h1>
+        <p>Bem-vindo à máquina Tiger Gold!</p>
 
-            <div class="reels">
-                <div class="reel" id="reel1">🐯</div>
-                <div class="reel" id="reel2">💎</div>
-                <div class="reel" id="reel3">👑</div>
-            </div>
-
-            <div class="game-info">
-                <p>SALDO VIRTUAL</p>
-                <div class="balance" id="balance">10.000 créditos</div>
-                <p>Custo por rodada: 100 créditos</p>
-            </div>
-
-            <button class="spin-button" id="spinButton" onclick="spin()">
-                GIRAR
-            </button>
-
-            <p id="message">Boa sorte!</p>
-
+        <div class="reels">
+            <div class="reel" id="reel1">🐯</div>
+            <div class="reel" id="reel2">💎</div>
+            <div class="reel" id="reel3">👑</div>
         </div>
 
-        <p style="color:#aaa; font-size:12px; margin-top:25px;">
-            Jogo demonstrativo. Créditos fictícios, sem valor monetário.
-        </p>
+        <div class="game-info">
+            <p>SALDO VIRTUAL</p>
+            <div class="balance" id="balance">Carregando...</div>
+            <p>Custo por rodada: 100 créditos</p>
+        </div>
 
-    
+        <button
+            class="spin-button"
+            id="spinButton"
+            type="button"
+            onclick="spin()">
+            GIRAR
+        </button>
+
+        <p id="message">Boa sorte!</p>
+
+    </section>
+
+    <p class="notice">
+        Jogo demonstrativo. Créditos fictícios, sem valor monetário.
+    </p>
+
 </main>
 
-<p style="color:#aaa; font-size:12px; margin-top:25px; text-align:center;">
-    Jogo demonstrativo. Créditos fictícios, sem valor monetário.
-</p>
-
-<script src="js/main.js"></script>
-
 <script>
-    let balance = window.NexoraWallet.getBalance();
+    // CARTEIRA COMPARTILHADA
+
+    const STORAGE_KEY = "nexora_balance";
+
+    function getBalance() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved === null) {
+            localStorage.setItem(STORAGE_KEY, "10000");
+            return 10000;
+        }
+
+        return Number(saved);
+    }
+
+    function saveBalance() {
+        localStorage.setItem(STORAGE_KEY, String(balance));
+        updateBalance();
+    }
+
+    // TIGER GOLD
+
+    let balance = getBalance();
     let spinning = false;
 
     const symbols = ["🐯", "💎", "👑", "🔔", "7️⃣"];
+
+    function updateBalance() {
+        document.getElementById("balance").textContent =
+            balance.toLocaleString("pt-BR") + " créditos";
+    }
 
     function spin() {
         if (spinning) return;
 
         if (balance < 100) {
-            document.getElementById("message").textContent = "Créditos insuficientes!";
+            document.getElementById("message").textContent =
+                "Créditos insuficientes!";
             return;
         }
 
         spinning = true;
+
         balance -= 100;
-        updateBalance();
+        saveBalance();
 
         const button = document.getElementById("spinButton");
         button.disabled = true;
 
-        document.getElementById("message").textContent = "Girando...";
+        document.getElementById("message").textContent =
+            "Girando...";
 
-        setTimeout(() => {
+        setTimeout(function() {
+
             const result = [
                 symbols[Math.floor(Math.random() * symbols.length)],
                 symbols[Math.floor(Math.random() * symbols.length)],
@@ -196,40 +231,42 @@
             document.getElementById("reel2").textContent = result[1];
             document.getElementById("reel3").textContent = result[2];
 
-            if (result[0] === result[1] && result[1] === result[2]) {
+            if (
+                result[0] === result[1] &&
+                result[1] === result[2]
+            ) {
                 balance += 1000;
+
                 document.getElementById("message").textContent =
                     "TRÊS IGUAIS! Você ganhou 1.000 créditos!";
+
             } else if (
                 result[0] === result[1] ||
                 result[1] === result[2] ||
                 result[0] === result[2]
             ) {
                 balance += 200;
+
                 document.getElementById("message").textContent =
                     "Boa! Você ganhou 200 créditos!";
+
             } else {
                 document.getElementById("message").textContent =
                     "Não foi dessa vez. Tente novamente!";
             }
 
-            updateBalance();
+            saveBalance();
+
             spinning = false;
             button.disabled = false;
+
         }, 1000);
     }
 
-    function updateBalance() {
-        window.NexoraWallet.setBalance(balance);
-
-        document.getElementById("balance").textContent =
-            balance.toLocaleString("pt-BR") + " créditos";
-    }
+    // MOSTRAR SALDO AO ABRIR
 
     updateBalance();
 </script>
 
 </body>
-</html>
-
 </html>
